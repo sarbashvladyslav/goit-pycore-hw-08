@@ -66,7 +66,6 @@ class Record:
 
 class AddressBook(UserDict):
     def add_record(self, contact):
-        # self.data[contact.name.value] = contact.phones
         self.data[contact.name.value] = {
             "phones": contact.phones,
             "birthday": contact.birthday
@@ -208,7 +207,7 @@ def load_data(filename="addressbook.pkl"):
         with open(filename, "rb") as f:
             return pickle.load(f)
     except FileNotFoundError:
-        return AddressBook()  # Повернення нової адресної книги, якщо файл не знайдено
+        return AddressBook()
 
 def main():
     book = load_data()
